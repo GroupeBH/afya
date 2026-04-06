@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "afya",
+    "name": "Afya",
     "slug": "afya",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -33,9 +33,9 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "#F5F5F5",
           "dark": {
-            "backgroundColor": "#000000"
+            "backgroundColor": "#0F1713"
           }
         }
       ]
@@ -43,6 +43,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "66297955-bc6b-4e6e-9f95-cb6fa7affaa9"
+      }
+    },
+    "owner": "biso-tech"
   }
 }

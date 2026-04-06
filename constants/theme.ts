@@ -1,53 +1,186 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
+import { DarkTheme, DefaultTheme } from '@react-navigation/native';
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const lightPalette = {
+  primary: '#00695C',
+  primaryDeep: '#005047',
+  primarySoft: '#DCEFE8',
+  secondary: '#5B7A83',
+  secondarySoft: '#DDEAF0',
+  accent: '#74E2D2',
+  accentSoft: '#D7F6F0',
+  background: '#F6F7F3',
+  surface: '#FFFFFF',
+  surfaceSoft: '#EEF2EF',
+  surfaceRaised: '#E5EBE7',
+  text: '#191F1E',
+  mutedText: '#72807A',
+  border: '#D6DFDA',
+  error: '#B4232E',
+  danger: '#C51F2E',
+  dangerSoft: '#FAE8EA',
+  successSurface: '#E4F4EB',
+  infoSurface: '#DAECF8',
+  warningSurface: '#F8F1DD',
+  warningText: '#845A08',
+  errorSurface: '#FAE8EA',
+  shadow: 'rgba(0, 37, 31, 0.12)',
+  overlay: 'rgba(255,255,255,0.84)',
+};
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    text: lightPalette.text,
+    background: lightPalette.background,
+    surface: lightPalette.surface,
+    surfaceSoft: lightPalette.surfaceSoft,
+    surfaceRaised: lightPalette.surfaceRaised,
+    tint: lightPalette.primary,
+    icon: '#7C8A85',
+    tabIconDefault: '#94A19C',
+    tabIconSelected: lightPalette.primary,
+    primary: lightPalette.primary,
+    primaryDeep: lightPalette.primaryDeep,
+    primarySoft: lightPalette.primarySoft,
+    secondary: lightPalette.secondary,
+    secondarySoft: lightPalette.secondarySoft,
+    accent: lightPalette.accent,
+    accentSoft: lightPalette.accentSoft,
+    mutedText: lightPalette.mutedText,
+    border: lightPalette.border,
+    successSurface: lightPalette.successSurface,
+    infoSurface: lightPalette.infoSurface,
+    warningSurface: lightPalette.warningSurface,
+    warningText: lightPalette.warningText,
+    error: lightPalette.error,
+    danger: lightPalette.danger,
+    dangerSoft: lightPalette.dangerSoft,
+    errorSurface: lightPalette.errorSurface,
+    shadow: lightPalette.shadow,
+    overlay: lightPalette.overlay,
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    text: '#F5F7F5',
+    background: '#0E1513',
+    surface: '#16201C',
+    surfaceSoft: '#1B2823',
+    surfaceRaised: '#22312B',
+    tint: '#7AD0C3',
+    icon: '#A8B8B2',
+    tabIconDefault: '#7B8D87',
+    tabIconSelected: '#7AD0C3',
+    primary: '#7AD0C3',
+    primaryDeep: '#4DB6A8',
+    primarySoft: '#143A34',
+    secondary: '#97B7C0',
+    secondarySoft: '#203640',
+    accent: '#80E6D7',
+    accentSoft: '#1B3A35',
+    mutedText: '#BAC6C0',
+    border: '#26362F',
+    successSurface: '#163229',
+    infoSurface: '#16313D',
+    warningSurface: '#473A18',
+    warningText: '#FFD38B',
+    error: '#FF9EA5',
+    danger: '#FF8A98',
+    dangerSoft: '#3D1B22',
+    errorSurface: '#422028',
+    shadow: 'rgba(0, 0, 0, 0.35)',
+    overlay: 'rgba(22,32,28,0.88)',
   },
 };
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
+    body: 'System',
+    emphasis: 'System',
+    heading: 'System',
+    mono: 'Menlo',
   },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
+  android: {
+    body: 'sans-serif',
+    emphasis: 'sans-serif-medium',
+    heading: 'sans-serif-medium',
     mono: 'monospace',
   },
   web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
+    body: "'Inter', 'Segoe UI', sans-serif",
+    emphasis: "'Inter', 'Segoe UI', sans-serif",
+    heading: "'Public Sans', 'Inter', 'Segoe UI', sans-serif",
+    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Courier New', monospace",
+  },
+  default: {
+    body: 'sans-serif',
+    emphasis: 'sans-serif-medium',
+    heading: 'sans-serif-medium',
+    mono: 'monospace',
   },
 });
+
+export const Layout = {
+  radius: {
+    sm: 16,
+    md: 24,
+    lg: 32,
+    xl: 40,
+  },
+  spacing: {
+    xs: 6,
+    sm: 12,
+    md: 16,
+    lg: 24,
+    xl: 32,
+    xxl: 40,
+  },
+};
+
+export const Shadows = {
+  subtle: {
+    shadowColor: '#00251F',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.06,
+    shadowRadius: 20,
+    elevation: 4,
+  },
+  card: {
+    shadowColor: '#00251F',
+    shadowOffset: { width: 0, height: 14 },
+    shadowOpacity: 0.08,
+    shadowRadius: 28,
+    elevation: 6,
+  },
+  float: {
+    shadowColor: '#00251F',
+    shadowOffset: { width: 0, height: 16 },
+    shadowOpacity: 0.12,
+    shadowRadius: 32,
+    elevation: 10,
+  },
+};
+
+export const NavigationLightTheme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    primary: Colors.light.primary,
+    background: Colors.light.background,
+    card: Colors.light.surface,
+    text: Colors.light.text,
+    border: Colors.light.border,
+    notification: Colors.light.accent,
+  },
+};
+
+export const NavigationDarkTheme = {
+  ...DarkTheme,
+  colors: {
+    ...DarkTheme.colors,
+    primary: Colors.dark.primary,
+    background: Colors.dark.background,
+    card: Colors.dark.surface,
+    text: Colors.dark.text,
+    border: Colors.dark.border,
+    notification: Colors.dark.accent,
+  },
+};

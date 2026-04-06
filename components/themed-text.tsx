@@ -1,5 +1,6 @@
 import { StyleSheet, Text, type TextProps } from 'react-native';
 
+import { Fonts } from '@/constants/theme';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
 export type ThemedTextProps = TextProps & {
@@ -15,7 +16,10 @@ export function ThemedText({
   type = 'default',
   ...rest
 }: ThemedTextProps) {
-  const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
+  const color = useThemeColor(
+    { light: lightColor, dark: darkColor },
+    type === 'link' ? 'secondary' : 'text'
+  );
 
   return (
     <Text
@@ -35,26 +39,32 @@ export function ThemedText({
 
 const styles = StyleSheet.create({
   default: {
-    fontSize: 16,
-    lineHeight: 24,
+    fontFamily: Fonts.body,
+    fontSize: 15,
+    lineHeight: 22,
   },
   defaultSemiBold: {
-    fontSize: 16,
-    lineHeight: 24,
+    fontFamily: Fonts.emphasis,
+    fontSize: 15,
+    lineHeight: 22,
     fontWeight: '600',
   },
   title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    lineHeight: 32,
+    fontFamily: Fonts.heading,
+    fontSize: 38,
+    fontWeight: '800',
+    lineHeight: 44,
   },
   subtitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
+    fontFamily: Fonts.heading,
+    fontSize: 22,
+    lineHeight: 28,
+    fontWeight: '700',
   },
   link: {
-    lineHeight: 30,
+    fontFamily: Fonts.emphasis,
     fontSize: 16,
-    color: '#0a7ea4',
+    lineHeight: 22,
+    fontWeight: '600',
   },
 });

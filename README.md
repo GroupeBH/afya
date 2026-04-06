@@ -1,50 +1,49 @@
-# Welcome to your Expo app 👋
+# Afya
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Base mobile Expo / React Native pour Afya, un assistant sante mobile pense pour les contextes a faible connectivite.
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Demarrage
 
 ```bash
-npm run reset-project
+npm install
+npm run start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Documentation Projet
 
-## Learn more
+- [Fondations produit](./docs/fondations-produit.md)
+- [Architecture MVP](./docs/architecture-mvp.md)
+- [Design system](./docs/design-system.md)
+- [Integration mobile-backend](./docs/mobile-backend-integration.md)
 
-To learn more about developing your project with Expo, look at the following resources:
+## Direction actuelle du repo
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Theme visuel aligne sur la charte Afya.
+- Ecran d'accueil remplace par une base produit exploitable.
+- Second onglet dedie au MVP, a l'architecture et a la roadmap.
+- Rappel explicite que l'IA assiste sans poser de diagnostic.
+- Store global base sur Redux Toolkit.
+- Couche reseau basee sur redux-query et alignee sur le backend Go voisin `../afya-api`.
 
-## Join the community
+## Connexion au backend
 
-Join our community of developers creating universal apps.
+Le backend du projet est dans le dossier voisin `C:\Users\hp\projects\afya-api`.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Configurer l'URL de l'API mobile :
+
+```bash
+Copy-Item .env.example .env
+```
+
+Variables disponibles :
+
+- `EXPO_PUBLIC_AFYA_API_URL`
+- `EXPO_PUBLIC_AFYA_API_TIMEOUT_MS`
+
+## Stack cible
+
+- Mobile: React Native + Expo Router + TypeScript
+- Backend: Go + Gin
+- Service IA: Python
+- Donnees: MongoDB + Redis
+- Infra: AWS + Nginx + Docker
